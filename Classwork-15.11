@@ -1,0 +1,62 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+int counting(char oper, int first, int second) {
+    if (oper - '+' == 0) return (first + second);
+    if (oper - '-' == 0) return (first - second);
+    if (oper - '*' == 0) return (first * second);
+    if (oper - '/' == 0) return (first / second);
+    return 0;
+}
+
+int recursion(char *remaining_str) { 
+    int len = 0;   // len of string  
+    for (int idx = 0; remaining_str[idx] != '\0'; ++idx) {
+        // printf("hi!\n");
+        if ((remaining_str[idx] - '+' == 0) || (remaining_str[idx] - '-' == 0) || 
+        (remaining_str[idx] - '*' == 0) || (remaining_str[idx] - '/' == 0)) {
+            len++;
+        }
+    }
+    
+
+    char storage[len - 1];
+    char symbol = remaining_str[0];
+    int last_value = remaining_str[strlen(remaining_str) - 1] - '0';
+    for (int jdx = 1; remaining_str[jdx + 1] != '\0'; ++jdx) {
+        storage[jdx - 1] = remaining_str[jdx];
+    }
+        // printf("%c   .%s.\n", symbol, storage);
+        // printf("%d\n", counting(symbol, 2, 3));
+
+
+
+    int value = 0;
+    if (len != 1) {
+        value = recursion(storage);
+    }
+    else {
+        value = atoi(storage);
+    }
+
+    
+    int middle = 0;
+    middle = counting(symbol, value, last_value);
+
+    //printf("%c   .%s.  %d    middle:  %d\n", symbol, storage, last_value, middle);
+    return middle;
+
+}
+
+
+int main(void) {
+    // char *test = "+*123";
+    char *test;
+    scanf("%s", test);
+    printf("see:    %d", recursion(test));
+    
+    return 0;
+}
+
+
